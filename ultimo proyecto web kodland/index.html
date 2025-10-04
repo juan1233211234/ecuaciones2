@@ -4,14 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aprender matemáticas</title>
-    <!-- Sincronizando estilos al HTML -->
-    <link rel="stylesheet" href="style.css">
+ 
+    
+    <style>
+        .subrayado {
+            text-decoration: underline;
+        }
+        .body {
+            background-color: rgb(43, 40, 40);
+        }
+        ol, h1, h2, li, p {
+            color: rgb(255, 255, 255);
+        }
+        .ecuaciones {
+            font-size: 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+    </style>
+
+    <!-- MathJax para fórmulas -->
     <script id="MathJax-script" async
         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
     </script>
 </head>
 <body class="body">
-
     <!-- Explicando qué es una ecuación -->
     <h1 class="subrayado">Las ecuaciones:</h1>
     <ol>
@@ -22,7 +38,6 @@
         </div>
     </ol>
 
-    <!-- Dando ejemplos de ecuaciones y cómo resolverlas -->
     <h2 class="subrayado">Empezando con ecuaciones:</h2>
     <ol>
         <li>En las ecuaciones, al poner un número frente a una incógnita, significa que el número estará multiplicando a la misma. Ejemplos:</li>
@@ -47,7 +62,22 @@
         </div>
     </ol>
 
-    <!-- Aprendiendo a potenciar y radicar ecuaciones -->
+    <h2 class="subrayado">Aprendiendo a verificar ecuaciones:</h2>
+    <ol>
+        <li>Para verificar una ecuación se intercambia la incógnita por el valor encontrado. Veamos unos ejemplos:</li>
+        <div class="ecuaciones">
+            \[ 3x+4-7x=8+2x-4  \]
+            \[ 3x-7x-2x=8-4-4  \]
+            \[ -6x=0 \]
+            \[ x=\frac{0}{-6} \]
+            \[ 3(0)+4-7(0)=8+2(0)-4 \]
+            \[ 0+4-0=8+0-4 \]
+            \[ 4=8-4 \]
+            \[ 4=4 \]
+        </div>
+        <li>Al darnos lo mismo de ambos lados del igual significa que está perfectamente bien.</li>
+    </ol>
+
     <h2 class="subrayado">Potencia y raíz de ecuaciones:</h2>
     <ol>
         <li>Al cambiar de lado un término cambia su signo al opuesto. Eso quiere decir que al implementar potencias y raíces se intercambiarán entre sí cada que los movamos por el igual. Ejemplos:</li>
@@ -62,7 +92,6 @@
         </div>
     </ol>
 
-    <!-- Distributiva en ecuaciones -->
     <h2 class="subrayado">Ecuaciones distributivas:</h2>
     <ol>
         <li>Al tener una incógnita dentro de un paréntesis sumando o restando algún número natural, se tiene que distribuir lo que multiplique al paréntesis para quitarlo. Ejemplo:</li>
@@ -99,90 +128,106 @@
             \[ 8+8=18x+3x \]
             \[ 16=21x \]
             \[ \frac{16}{21}=x \]
+            <p>Verificamos:</p>
+            \[ \frac{2\left(\frac{16}{21}+4\right)-5\left(\frac{16}{21}\right)}{2}=7\left(\frac{16}{21}\right)-4+2\left(\frac{16}{21}\right) \]
+            \[ \frac{2\left(\frac{16}{21}\right)+8-5\left(\frac{16}{21}\right)}{2}=7\left(\frac{16}{21}\right)-4+2\left(\frac{16}{21}\right) \]
+            \[ \frac{\frac{32}{21}+8-\frac{80}{21}}{2}=\frac{112}{21}-4+\frac{32}{21} \]
+            \[ \frac{-\frac{48}{21}+8}{2}=\frac{144}{21}-4 \]
+            \[ \frac{\frac{-48}{21}+\frac{168}{21}}{2}=\frac{144}{21}-\frac{84}{21} \]
+            \[ \frac{\frac{120}{21}}{2}=\frac{60}{21} \]
+            \[ \frac{120}{42}=\frac{60}{21} \]
+            \[ \frac{60}{21}=\frac{60}{21} \]
         </div>
+        <li>Antes de pasar al siguiente nivel, te dejo un botón donde puedas calcular ecuaciones así y otro donde te den ejercicios que resolver:</li>
     </ol>
 
-    <!-- 📘 BOTONES DE EJERCICIOS -->
-    <div id="practica" style="text-align:center; margin-top:30px;">
-      <h2>Ejercicios</h2>
-      <p>Elige el tipo de ejercicio:</p>
-      <button onclick="generarEcuacion('simple')" style="font-size:18px; padding:10px 20px; margin:5px;">Ecuación simple</button>
-      <button onclick="generarEcuacion('combinada')" style="font-size:18px; padding:10px 20px; margin:5px;">Ecuación combinada</button>
+<div id="practica" style="text-align:center; margin-top:30px;">
+  <h2>Ejercicios</h2>
+  <p>Elige el tipo de ejercicio:</p>
+  <button onclick="generarEcuacion('simple')" style="font-size:18px; padding:10px 20px; margin:5px;">Ecuación simple</button>
+  <button onclick="generarEcuacion('combinada')" style="font-size:18px; padding:10px 20px; margin:5px;">Ecuación combinada</button>
 
-      <div id="ejercicio" style="margin-top:20px; font-size:18px;"></div>
-      <input type="text" id="respuesta" placeholder="x = ?" style="margin-top:10px; width:180px; font-size:16px;">
-      <button onclick="verificar()" style="font-size:16px; padding:5px 10px; margin-top:5px;">Verificar</button>
-      <p id="resultado" style="font-weight:bold; margin-top:10px;"></p>
-      <p id="tiempo" style="margin-top:10px;"></p>
-    </div>
+  <div id="ejercicio" style="margin-top:20px; font-size:18px;"></div>
+  <input type="text" id="respuesta" placeholder="x = ?" style="margin-top:10px; width:180px; font-size:16px;">
+  <button onclick="verificar()" style="font-size:16px; padding:5px 10px; margin-top:5px;">Verificar</button>
+  <p id="resultado" style="font-weight:bold; margin-top:10px;"></p>
+  <p id="tiempo" style="margin-top:10px;"></p>
+</div>
 
-    <!-- JS INTEGRADO -->
-    <script>
-    let xCorrecta = 0;
-    let tiempoInicio = 0;
-    let tipoEjercicio = "";
+<script>
+let xCorrecta = 0;
+let tiempoInicio = 0;
+let tipoEjercicio = "";
 
-    function aleatorioEntero(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
+// Función para generar valores enteros
+function aleatorioEntero(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Generar ecuaciones
+function generarEcuacion(tipo) {
+    document.getElementById("resultado").textContent = "";
+    document.getElementById("respuesta").value = "";
+    document.getElementById("tiempo").textContent = "";
+    tiempoInicio = new Date();
+    tipoEjercicio = tipo;
+
+    let eqText = "";
+
+    if(tipo === "simple") {
+        let a = aleatorioEntero(1,5);
+        let b = aleatorioEntero(-5,5);
+        xCorrecta = aleatorioEntero(-10,10);
+        let c = a*xCorrecta + b;
+        eqText = `\\[ ${a}x + ${b} = ${c} \\]`;
+    } else if(tipo === "combinada") {
+        xCorrecta = aleatorioEntero(-5,5);
+        let a = aleatorioEntero(1,4);
+        let b = aleatorioEntero(-2,3);
+        let resultado = a*(xCorrecta+b)-3*xCorrecta;
+        eqText = `\\[ ${a}(x+${b}) - 3x = ${resultado} \\]`;
     }
 
-    function generarEcuacion(tipo) {
-        document.getElementById("resultado").textContent = "";
-        document.getElementById("respuesta").value = "";
-        document.getElementById("tiempo").textContent = "";
-        tiempoInicio = new Date();
-        tipoEjercicio = tipo;
+    document.getElementById("ejercicio").innerHTML = eqText;
+    if(window.MathJax) {
+        MathJax.typesetPromise();
+    }
+}
 
-        let eqText = "";
+// Verificar la respuesta, incluyendo fracciones
+function verificar() {
+    let input = document.getElementById("respuesta").value.trim();
+    let salida = document.getElementById("resultado");
+    let tiempoFinal = new Date();
+    let tiempoTotal = ((tiempoFinal - tiempoInicio)/1000).toFixed(2);
 
-        if(tipo === "simple") {
-            let a = aleatorioEntero(1,5);
-            let b = aleatorioEntero(-5,5);
-            xCorrecta = aleatorioEntero(-10,10);
-            let c = a*xCorrecta + b;
-            eqText = `\\[ ${a}x + ${b} = ${c} \\]`;
-        } else if(tipo === "combinada") {
-            xCorrecta = aleatorioEntero(-5,5);
-            let a = aleatorioEntero(1,4);
-            let b = aleatorioEntero(-2,3);
-            let resultado = a*(xCorrecta+b)-3*xCorrecta;
-            eqText = `\\[ ${a}(x+${b}) - 3x = ${resultado} \\]`;
-        }
+    input = input.replace(/√/g, "Math.sqrt");
+    input = input.replace(/\^/g, "**");
+    input = input.replace(/(\d+)\s*\/\s*(\d+)/g, "($1/$2)");
 
-        document.getElementById("ejercicio").innerHTML = eqText;
-        if(window.MathJax) MathJax.typesetPromise();
+    let valorUsuario;
+    try {
+        valorUsuario = eval(input);
+    } catch {
+        salida.textContent = "❌ Entrada inválida. Usa números, fracciones (a/b), ^ para potencias y √ para raíces.";
+        salida.style.color = "red";
+        return;
     }
 
-    function verificar() {
-        let input = document.getElementById("respuesta").value.trim();
-        let salida = document.getElementById("resultado");
-        let tiempoFinal = new Date();
-        let tiempoTotal = ((tiempoFinal - tiempoInicio)/1000).toFixed(2);
-
-        input = input.replace(/√/g, "Math.sqrt");
-        input = input.replace(/\^/g, "**");
-        input = input.replace(/(\d+)\s*\/\s*(\d+)/g, "($1/$2)");
-
-        let valorUsuario;
-        try {
-            valorUsuario = eval(input);
-        } catch {
-            salida.textContent = "❌ Entrada inválida. Usa números, fracciones (a/b), ^ para potencias y √ para raíces.";
-            salida.style.color = "red";
-            return;
-        }
-
-        if(Math.abs(valorUsuario - xCorrecta) < 1e-6) {
-            salida.textContent = `✅ Correcto! x = ${xCorrecta}`;
-            salida.style.color = "green";
-        } else {
-            salida.textContent = `❌ Incorrecto. La respuesta era x = ${xCorrecta}`;
-            salida.style.color = "red";
-        }
-
-        document.getElementById("tiempo").textContent = `Tiempo empleado: ${tiempoTotal} segundos`;
+    if(Math.abs(valorUsuario - xCorrecta) < 1e-6) {
+        salida.textContent = `✅ Correcto! x = ${xCorrecta}`;
+        salida.style.color = "green";
+    } else {
+        salida.textContent = `❌ Incorrecto. La respuesta era x = ${xCorrecta}`;
+        salida.style.color = "red";
     }
-    </script>
 
-</body>
+    document.getElementById("tiempo").textContent = `Tiempo empleado: ${tiempoTotal} segundos`;
+}
+</script>
+
+    <ol>
+        <li>Ahora veremos temas más difíciles, como tener dos diferentes incógnitas, binomios, polinomios y la factorización de los mismos.</li>
+    </ol>
+</body>    
 </html>
