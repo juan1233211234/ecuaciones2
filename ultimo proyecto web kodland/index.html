@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprender matemáticas</title>
+    <!-- Sincronizando estilos al HTML -->
+    <link rel="stylesheet" href="style.css">
+    <script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+</head>
+<body class="body">
+
+    <!-- Explicando qué es una ecuación -->
+    <h1 class="subrayado">Las ecuaciones:</h1>
+    <ol>
+        <p><li>Las ecuaciones son una cuenta con una o más incógnitas y se resuelven buscando el valor de las mismas.</li></p>
+        <p><li>Dentro de las ecuaciones se utilizan las <span class="subrayado">fórmulas</span> que sirven para encontrar el valor de las mismas. Ejemplos con la aritmética:</li></p>
+        <div class="ecuaciones">
+            \[ (a+b)^2=a^2+b^2 \]
+        </div>
+    </ol>
+
+    <!-- Dando ejemplos de ecuaciones y cómo resolverlas -->
+    <h2 class="subrayado">Empezando con ecuaciones:</h2>
+    <ol>
+        <li>En las ecuaciones, al poner un número frente a una incógnita, significa que el número estará multiplicando a la misma. Ejemplos:</li>
+        <div class="ecuaciones">
+            \[ 4*x=4x \]
+            \[ x=1x \]
+            \[ -x=-1x \]
+        </div>
+        <li>En casos de tener una o más incógnitas, se resuelve moviendo las mismas hacia un solo lado del igual y lo demás del otro. Al hacer esto los signos se intercambian por el opuesto. Ejemplos:</li>
+        <div class="ecuaciones">
+            \[ x+3=5 \]
+            \[ x=5-3 \]
+            \[ x=2 \]
+        </div>
+        <li>Otro ejemplo más difícil:</li>
+        <div class="ecuaciones">
+            \[ 4x+2=5x-4 \]
+            \[ 4x-5x=-4-2 \]
+            \[ -1x=-6 \]
+            \[ x= \frac {-6}{-1} \]
+            \[ x=6 \]
+        </div>
+    </ol>
+
+    <!-- Aprendiendo a potenciar y radicar ecuaciones -->
+    <h2 class="subrayado">Potencia y raíz de ecuaciones:</h2>
+    <ol>
+        <li>Al cambiar de lado un término cambia su signo al opuesto. Eso quiere decir que al implementar potencias y raíces se intercambiarán entre sí cada que los movamos por el igual. Ejemplos:</li>
+        <div class="ecuaciones">
+            \[ x^2=4 \]
+            \[ x=\sqrt{4} \]
+        </div>
+        <li>Ejemplo contrario:</li>
+        <div class="ecuaciones">
+            \[ \sqrt{x}=4 \]
+            \[ x=4^2 \]
+        </div>
+    </ol>
+
+    <!-- Distributiva en ecuaciones -->
+    <h2 class="subrayado">Ecuaciones distributivas:</h2>
+    <ol>
+        <li>Al tener una incógnita dentro de un paréntesis sumando o restando algún número natural, se tiene que distribuir lo que multiplique al paréntesis para quitarlo. Ejemplo:</li>
+        <div class="ecuaciones">
+            \[ 2(x+5)=2x+10 \]
+            \[ 1(x+3)=1x+3 \]
+            \[ -1(x+4)=-1x-4 \]
+        </div>
+        <li class="subrayado">La fórmula es:</li>
+        <div class="ecuaciones">
+            \[ a(b+c)=ab+ac \]
+        </div>
+        <li>También aplica con la división:</li>
+        <div class="ecuaciones">
+            \[ \frac{(x+3)}{2}=\frac{x}{2}+ \frac{3}{2} \]
+        </div>
+        <li class="subrayado">La fórmula es:</li>
+        <div class="ecuaciones">
+            \[ \frac{(a+b)}{c}= \frac{a}{c} + \frac{b}{c} \]
+        </div>
+    </ol>
+
+    <h2 class="subrayado">Ecuaciones combinadas:</h2>
+    <ol>
+        <li>Al tener todos los tipos de ecuaciones juntas, será más difícil, aunque al menos sabemos cómo resolverlo. Daré ejemplos:</li>
+        <div class="ecuaciones">
+            \[ \frac{2(x+4)-5x}{2}=7x-4+2x \]
+            \[ \frac{2x+8-5x}{2}=9x-4 \]
+            \[ \frac{2x}{2}+ \frac{8}{2}- \frac{5x}{2} = 9x-4 \]
+            \[ \frac{-3x}{2}+ \frac{8}{2}=9x-4 \]
+            <p>(Multiplicamos ambos lados por dos así eliminamos los denominadores)</p>
+            \[ -3x+8=2(9x-4) \]
+            \[ -3x+8=18x-8 \]
+            \[ 8+8=18x+3x \]
+            \[ 16=21x \]
+            \[ \frac{16}{21}=x \]
+        </div>
+    </ol>
+
+    <!-- 📘 BOTONES DE EJERCICIOS -->
+    <div id="practica" style="text-align:center; margin-top:30px;">
+      <h2>Ejercicios</h2>
+      <p>Elige el tipo de ejercicio:</p>
+      <button onclick="generarEcuacion('simple')" style="font-size:18px; padding:10px 20px; margin:5px;">Ecuación simple</button>
+      <button onclick="generarEcuacion('combinada')" style="font-size:18px; padding:10px 20px; margin:5px;">Ecuación combinada</button>
+
+      <div id="ejercicio" style="margin-top:20px; font-size:18px;"></div>
+      <input type="text" id="respuesta" placeholder="x = ?" style="margin-top:10px; width:180px; font-size:16px;">
+      <button onclick="verificar()" style="font-size:16px; padding:5px 10px; margin-top:5px;">Verificar</button>
+      <p id="resultado" style="font-weight:bold; margin-top:10px;"></p>
+      <p id="tiempo" style="margin-top:10px;"></p>
+    </div>
+
+    <!-- JS INTEGRADO -->
+    <script>
+    let xCorrecta = 0;
+    let tiempoInicio = 0;
+    let tipoEjercicio = "";
+
+    function aleatorioEntero(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generarEcuacion(tipo) {
+        document.getElementById("resultado").textContent = "";
+        document.getElementById("respuesta").value = "";
+        document.getElementById("tiempo").textContent = "";
+        tiempoInicio = new Date();
+        tipoEjercicio = tipo;
+
+        let eqText = "";
+
+        if(tipo === "simple") {
+            let a = aleatorioEntero(1,5);
+            let b = aleatorioEntero(-5,5);
+            xCorrecta = aleatorioEntero(-10,10);
+            let c = a*xCorrecta + b;
+            eqText = `\\[ ${a}x + ${b} = ${c} \\]`;
+        } else if(tipo === "combinada") {
+            xCorrecta = aleatorioEntero(-5,5);
+            let a = aleatorioEntero(1,4);
+            let b = aleatorioEntero(-2,3);
+            let resultado = a*(xCorrecta+b)-3*xCorrecta;
+            eqText = `\\[ ${a}(x+${b}) - 3x = ${resultado} \\]`;
+        }
+
+        document.getElementById("ejercicio").innerHTML = eqText;
+        if(window.MathJax) MathJax.typesetPromise();
+    }
+
+    function verificar() {
+        let input = document.getElementById("respuesta").value.trim();
+        let salida = document.getElementById("resultado");
+        let tiempoFinal = new Date();
+        let tiempoTotal = ((tiempoFinal - tiempoInicio)/1000).toFixed(2);
+
+        input = input.replace(/√/g, "Math.sqrt");
+        input = input.replace(/\^/g, "**");
+        input = input.replace(/(\d+)\s*\/\s*(\d+)/g, "($1/$2)");
+
+        let valorUsuario;
+        try {
+            valorUsuario = eval(input);
+        } catch {
+            salida.textContent = "❌ Entrada inválida. Usa números, fracciones (a/b), ^ para potencias y √ para raíces.";
+            salida.style.color = "red";
+            return;
+        }
+
+        if(Math.abs(valorUsuario - xCorrecta) < 1e-6) {
+            salida.textContent = `✅ Correcto! x = ${xCorrecta}`;
+            salida.style.color = "green";
+        } else {
+            salida.textContent = `❌ Incorrecto. La respuesta era x = ${xCorrecta}`;
+            salida.style.color = "red";
+        }
+
+        document.getElementById("tiempo").textContent = `Tiempo empleado: ${tiempoTotal} segundos`;
+    }
+    </script>
+
+</body>
+</html>
